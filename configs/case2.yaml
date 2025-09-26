@@ -1,0 +1,79 @@
+# === Mpox QC config: case2 ===
+# Adjust absolute paths as needed.
+
+base_dir: /home/phemarajata/Downloads/mpox_qc/data/case2
+
+files:
+  # References
+  reference_fa:  /home/phemarajata/Downloads/mpox_qc/references/DQ011155.1.fa
+  reference_gff: /home/phemarajata/Downloads/mpox_qc/references/DQ011155.1.gff3   # optional
+
+  # Primary inputs (existing)
+  illumina_bam: /home/phemarajata/Downloads/mpox_qc/data/case2/illumina.on_ont.mkdup.bam
+  ont_bam:      /home/phemarajata/Downloads/mpox_qc/data/case2/ont.ref.sorted.bam
+
+  # Fastqs for auto-remap (set if you want automatic remap to the chosen FASTA)
+  illumina_r1:  /home/phemarajata/Downloads/mpox_qc/data/case2/illumina_R1.fastq.gz
+  illumina_r2:  /home/phemarajata/Downloads/mpox_qc/data/case2/illumina_R2.fastq.gz
+  # ONT remap optional (only if ont_bam doesn’t match the reference):
+  # ont_fastq:   /home/phemarajata/Downloads/mpox_qc/data/case2/ont.fastq.gz
+  # or:
+  # ont_fastqs:  [/path/ont_1.fastq.gz, /path/ont_2.fastq.gz]
+
+# Resources (tune per box)
+resources:
+  threads: 20        # your laptop: 22 cores -> leave headroom
+  memory_gb: 64
+  threads_ont: 20    # PMDV/minimap2 if used
+
+# Calling & remap knobs
+calling:
+  # LoFreq (Illumina)
+  lofreq_use_call_parallel: true
+  lofreq_use_indelqual: true
+  lofreq_call_indels: true
+  lofreq_filter_snvqual: 20
+
+  # Auto-remap safeguards
+  auto_remap_illumina: true
+  auto_remap_ont: true
+  auto_remap_overwrite: false   # keep originals; write *.remap.bam
+
+  # ONT alignment preset if remapping
+  minimap2_preset: map-ont
+
+  # PMDV (ONT) — disabled until installed (Docker/conda env)
+  use_pmdv: false
+  # pmdv_image: kishwars/pepper_deepvariant:r0.8   # if you enable Docker auto-run
+
+# QC classification thresholds (tunable)
+qc_rules:
+  # Read support thresholds
+  min_illumina_depth: 20
+  min_ont_depth: 10
+  min_allele_freq: 0.80
+
+  # “strongly_supported” if both techs agree above thresholds
+  require_both_techs_for_indel: true
+  min_illumina_af_for_indel: 0.90
+  min_ont_af_for_indel: 0.85
+
+  # Flag if present only in one tech with low support in the other
+  single_tech_strong_af: 0.95
+  other_tech_max_af_for_conflict: 0.10
+
+  # Masking/ambiguous handling
+  mask_low_cov_bases_below: 5
+  prefer_reference_when_conflict: true
+
+# Reporting
+report:
+  html: true
+  pdf:  true
+  text: true
+  output_prefix: case2_qc
+
+# Output / Fixes
+output:
+  fixed_fasta_prefix: case2_fixed_        # header prefix for the fixed FASTA
+  write_fix_log: true

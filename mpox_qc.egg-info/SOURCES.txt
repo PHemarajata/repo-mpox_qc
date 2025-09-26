@@ -1,0 +1,8 @@
+README.md
+pyproject.toml
+mpox_qc.egg-info/PKG-INFO
+mpox_qc.egg-info/SOURCES.txt
+mpox_qc.egg-info/dependency_links.txt
+mpox_qc.egg-info/entry_points.txt
+mpox_qc.egg-info/requires.txt
+mpox_qc.egg-info/top_level.txt

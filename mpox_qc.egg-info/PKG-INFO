@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: mpox-qc
+Version: 0.1.0
+Summary: Hybrid ONT/Illumina assembly QC and consensus fixing for mpox
+Author-email: P <you@example.com>
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pysam>=0.22
+Requires-Dist: pandas>=2
+Requires-Dist: numpy>=1.24
+Requires-Dist: pyyaml>=6
+Requires-Dist: jinja2>=3.1
+Requires-Dist: tqdm>=4.65
+
+# mpox-qc
+
+Hybrid ONT/Illumina assembly QC and consensus fixing for mpox:
+- Parses Nextclade issues
+- Adds read support (pysam pileups)
+- Classifies flags with configurable rules
+- Adjudicates with LoFreq (and optional PMDV)
+- Writes fixed consensus + reports (HTML/PDF/TXT)

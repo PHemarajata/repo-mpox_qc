@@ -1,0 +1,2 @@
+[console_scripts]
+mpox-qc = mpox_qc.main:main

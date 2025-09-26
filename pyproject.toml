@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpox-qc"
+version = "0.1.0"
+description = "Hybrid ONT/Illumina assembly QC and consensus fixing for mpox"
+readme = "README.md"                       # <-- simplest, no schema drama
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "P", email = "you@example.com" }]
+
+dependencies = [
+  "pysam>=0.22",
+  "pandas>=2",
+  "numpy>=1.24",
+  "pyyaml>=6",
+  "jinja2>=3.1",
+  "tqdm>=4.65",
+  # "weasyprint>=60",  # enable if you want PDF via WeasyPrint
+  # "markdown>=3.6",
+]
+
+[project.scripts]
+mpox-qc = "mpox_qc.main:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["mpox_qc*"]
+exclude = ["tests*", "test*", "examples*", "docs*", "temp*", "scripts*", "notebooks*"]
+
+[tool.setuptools.package-data]
+"mpox_qc" = ["templates/*", "assets/*", "data/*"]
